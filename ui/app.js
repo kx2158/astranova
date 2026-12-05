@@ -1491,6 +1491,7 @@ async function boot() {
   try { applyTheme(); } catch (e) { console.error(e); }
   if (window.Sky) { try { Sky.flare($("#drop")); Sky.flare($("#setupDrop")); } catch (e) { console.error(e); } }
   document.body.classList.toggle("public", !!state.public);
+  if (state.public) { try { setupEol(); } catch (e) { console.error(e); } }
   (state.running || []).forEach(id => running.add(id));
   if (!state.config.setup_done) {
     const m = state.models.find(x => x.name === state.config.model.name);
@@ -1506,6 +1507,30 @@ async function boot() {
   (state.requests || []).filter(r => !String(r.conv || "").startsWith("nova-task-") && r.conv !== FRIEND).forEach(addRequest);
   if (state.config.setup_done) showWelcome(); else input.focus();
 }
+
+/* ---------------- end of support (public edition): optional, never forced ---------------- */
+function setupEol() {
+  const e = state.eol || {};
+  $("#eolCard").classList.remove("hidden");
+  $("#eolUninstall").classList.toggle("hidden", !e.can);
+  $("#eolNote").textContent = e.can
+    ? (e.mac ? "AstraNova moves to the Trash. Your chats and settings stay on this Mac."
+             : "A window opens that asks once more, and lets you also delete your chats and settings.")
+    : (e.mac ? "To remove it, drag AstraNova from Applications to the Trash." : "To remove it, use Windows Settings > Apps.");
+  const go = async btn => {
+    if (!confirmInline(btn, e.mac ? "Click again to move it to the Trash" : "Click again to open the uninstaller")) return;
+    const r = await api.eol_uninstall();
+    if (!r || !r.ok) toast(e.mac ? "Couldn't remove it. Drag AstraNova to the Trash instead." : "Couldn't open the uninstaller. Use Windows Settings > Apps instead.", { ms: 6000 });
+  };
+  $("#eolUninstall").onclick = () => go($("#eolUninstall"));
+  $("#eolUninstall2").classList.toggle("hidden", !e.can);
+  $("#eolUninstall2").onclick = () => go($("#eolUninstall2"));
+  const keep = () => { $("#eolDlg").classList.add("hidden"); api.eol_seen(); };
+  $("#eolKeep").onclick = keep;
+  $("#eolDlg").addEventListener("keydown", ev => { if (ev.key === "Escape") keep(); });
+  if (e.show && state.config.setup_done) { $("#eolDlg").classList.remove("hidden"); $("#eolDlg .eol-dlg").focus(); }
+}
+
 if (window.pywebview && window.pywebview.api) boot();
 else window.addEventListener("pywebviewready", boot);
 

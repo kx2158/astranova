@@ -38,6 +38,9 @@ DEFAULTS = {
         "auto_memory": True,    # save lasting facts from chats automatically (background)
         "auto_events": True,    # plans with a day/time mentioned to Nova go straight into the calendar
     },
+    "eol": {
+        "seen": False,           # public edition: the one-time "no longer supported" notice has been shown
+    },
     "updates": {
         "auto": True,            # public edition: download new versions in the background, install on close
         "last_check": 0,

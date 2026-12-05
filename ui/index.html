@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AstraNova</title>
-<link rel="stylesheet" href="style.css?v=2.6.1">
+<link rel="stylesheet" href="style.css?v=2.6.2">
 </head>
 <body>
 <!-- shared star shapes -->
@@ -423,6 +423,13 @@
         </div>
 
         <div class="tabpane" id="tab-about">
+          <div class="eol glass hidden" id="eolCard">
+            <div class="eol-tag">No longer supported</div>
+            <h2>AstraNova isn't being developed any more</h2>
+            <p>It keeps working the way it is, but there won't be new features, fixes or updates. You can carry on using it, or remove it from this computer.</p>
+            <button class="eol-btn hidden" id="eolUninstall">Uninstall AstraNova</button>
+            <p class="sub small" id="eolNote"></p>
+          </div>
           <div class="about glass">
             <div class="about-mark"><svg><use href="#flare"/></svg></div>
             <div class="about-name">ASTRANOVA</div>
@@ -533,6 +540,18 @@
   </main>
 </div>
 
+<!-- END OF SUPPORT (public edition, shown once, optional) -->
+<div id="eolDlg" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="eolTitle">
+  <div class="eol-dlg glass" tabindex="-1">
+    <div class="eol-tag">A note from AIXENI</div>
+    <h2 id="eolTitle">AstraNova is no longer being supported</h2>
+    <p>I've stopped working on it, so there won't be new features, fixes or updates. It still works as it does today, so you don't have to do anything.</p>
+    <button class="eol-btn" id="eolUninstall2">Uninstall AstraNova</button>
+    <button class="btn-ghost" id="eolKeep">Keep using AstraNova</button>
+    <p class="sub small">Uninstalling is optional. Nothing is removed unless you press the button and confirm. You'll find it again any time in Settings &gt; About.</p>
+  </div>
+</div>
+
 <!-- START OVER -->
 <div id="resetDlg" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
   <div class="reset-card glass">
@@ -597,8 +616,8 @@
   </div>
 </div>
 
-<script src="sky.js?v=2.6.1"></script>
-<script src="horizon.js?v=2.6.1"></script>
-<script src="app.js?v=2.6.1"></script>
+<script src="sky.js?v=2.6.2"></script>
+<script src="horizon.js?v=2.6.2"></script>
+<script src="app.js?v=2.6.2"></script>
 </body>
 </html>

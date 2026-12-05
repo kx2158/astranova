@@ -1,5 +1,8 @@
 # AstraNova (public edition)
 
+> **AstraNova is no longer being supported.** It keeps working as it is, but there won't be new features, fixes
+> or updates. Uninstalling is optional: Settings > About has an Uninstall button.
+
 A friend and a helper on your Windows PC. **Nova** is the friend you talk to: she texts like a real person,
 remembers what you tell her and sometimes texts you first. **Astra** gets things done in the background: email,
 calendar, messages, research on the web, files and reminders. Ask Nova for something and Astra does it right in

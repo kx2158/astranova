@@ -14,6 +14,7 @@ import uuid
 from . import __version__, bootstrap, hardware, playbooks, services, tools
 from .agent import Agent, display_messages, task_view
 from .llm import MODEL_CHOICES, VISION_CHOICES
+from . import endoflife
 from .paths import app_dir, is_public, workspace_dir
 
 FRIEND_CONV = "friend"
@@ -322,6 +323,7 @@ class Api:
             "tools": len(tools.REGISTRY),
             "windows": sys.platform == "win32",
             "public": is_public(),
+            "eol": endoflife.info(),
             "version": __version__,
         }
 
@@ -539,6 +541,19 @@ class Api:
         if not updater.install_now():
             return {"ok": False}
         threading.Thread(target=lambda: (time.sleep(0.4), self._window.destroy()), daemon=True).start()
+        return {"ok": True}
+
+    # ---- end of support (public edition) ---------------------------------------------------
+    def eol_seen(self):
+        services.config.update("eol", {"seen": True})
+        return True
+
+    def eol_uninstall(self):
+        """Optional: starts the uninstaller. On a Mac the app quits and goes to the Trash."""
+        if not endoflife.uninstall():
+            return {"ok": False}
+        if sys.platform == "darwin":
+            threading.Thread(target=lambda: (time.sleep(0.6), self._window.destroy()), daemon=True).start()
         return {"ok": True}
 
     def save_settings(self, section, values):
